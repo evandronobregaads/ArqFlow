@@ -9,8 +9,8 @@ public class Parcela{
     private LocalDate dataDePagamento;
 
     public Parcela(int numero, double valor, LocalDate vencimento, LocalDate dataDePagamento) {
-        if(valor <= 0){
-            throw new IllegalArgumentException("==> Valor é negativo!");
+        if (numero <= 0 || !Double.isFinite(valor) || valor <= 0 || vencimento == null) {
+            throw new IllegalArgumentException("Dados inválidos para a parcela!");
         }
         this.numero = numero;
         this.valor = valor;
@@ -23,6 +23,9 @@ public class Parcela{
     }
 
     public void setNumero(int numero) {
+        if (numero <= 0) {
+            throw new IllegalArgumentException("Número inválido!");
+        }
         this.numero = numero;
     }
 
@@ -32,7 +35,7 @@ public class Parcela{
 
     public void setValor(double valor) {
         if(valor <= 0){
-            throw new IllegalArgumentException("==> Valor é negativo!");
+            throw new IllegalArgumentException("Valor é negativo!");
         }
         this.valor = valor;
     }
@@ -41,6 +44,9 @@ public class Parcela{
     }
 
     public void setVencimento(LocalDate vencimento) {
+        if (vencimento == null) {
+            throw new IllegalArgumentException("Vencimento inválido!");
+        }
         this.vencimento = vencimento;
     }
 

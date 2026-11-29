@@ -15,19 +15,25 @@ public class Escritorio {
     }
 
     public ArrayList<Projeto> getProjetos() {
-        return projetos;
+        return new ArrayList<>(projetos);
     }
 
     public void setProjetos(ArrayList<Projeto> projetos) {
-        this.projetos = projetos;
+        if (projetos == null) {
+            throw new IllegalArgumentException("Lista de projetos inválida!");
+        }
+        this.projetos = new ArrayList<>(projetos);
     }
 
     public ArrayList<Cliente> getClientes() {
-        return clientes;
+        return new ArrayList<>(clientes);
     }
 
     public void setClientes(ArrayList<Cliente> clientes) {
-        this.clientes = clientes;
+        if (clientes == null) {
+            throw new IllegalArgumentException("Lista de clientes inválida!");
+        }
+        this.clientes = new ArrayList<>(clientes);
     }
 
     public boolean cadastrarClientes(Cliente cliente){
@@ -41,6 +47,46 @@ public class Escritorio {
         }
         clientes.add(cliente);
         return true;
+    }
+
+    public Cliente buscarCliente(String codigo){
+        if (codigo == null || codigo.isBlank()){
+            return null;
+        }
+        for (Cliente cliente : clientes){
+            if (cliente.getCodigo().equals(codigo)){
+                return cliente;
+            }
+        }
+        return null;
+        //O metodo percorre a lista de clientes e compara cada código com aquele informado.
+        //Quando encontra um cliente, retorna o próprio objeto. Se não encontrar, retorna null
+    }
+
+    public void listarClientes(){
+        if (clientes == null || clientes.isEmpty()){
+            System.out.println("Nenhum cliente cadastrado!");
+            return;
+        }
+        System.out.println("========= CLIENTES CADASTRADOS =========");
+        for (Cliente cliente : clientes){
+            System.out.println(cliente.getCodigo() + " - " + cliente.getNome());
+        }
+    }
+
+    public boolean desativarCliente(String codigo){
+        Cliente cliente = buscarCliente(codigo);
+        if (cliente == null || !cliente.isAtivo()){
+            return false;
+        }
+        for (Projeto projeto : projetos){
+            if (projeto.getCliente().getCodigo().equals(codigo)) {
+                if (projeto.getStatus() != StatusProjeto.CONCLUIDO && projeto.getStatus() != StatusProjeto.CANCELADO){
+                    return false;
+                }
+            }
+        }
+        return cliente.desativar();
     }
 
     public boolean cadastrarProjeto(Projeto projeto){
@@ -74,6 +120,18 @@ public class Escritorio {
         for (Projeto p: projetos){
             p.exibirResumo();
         }
+    }
+
+    public Projeto buscarProjeto(String codigo){
+        if (codigo == null || codigo.isBlank()){
+            return null;
+        }
+        for (Projeto projeto: projetos){
+            if (projeto.getCodigo().equals(codigo)) {
+                return projeto;
+            }
+        }
+        return null;
     }
 
     public void relatorioFinanceiro(){

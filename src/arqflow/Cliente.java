@@ -31,6 +31,14 @@ public class Cliente {
 
     public boolean isAtivo() { return ativo; }
 
+    boolean desativar() {
+        if (!this.ativo) {
+            return false;
+        }
+        this.ativo = false;
+        return true;
+    }
+
     public boolean atualizarContato (String email, String telefone) {
         if (email != null && !email.isBlank() && telefone != null && !telefone.isBlank()) {
                 this.email = email;
@@ -39,14 +47,13 @@ public class Cliente {
             } return false;
     }
 
-    @Override
-    public String toString() {
-        return "Cliente{" +
-                "codigo=" + codigo +
-                ", nome='" + nome + '\'' +
-                ", email='" + email + '\'' +
-                ", telefone='" + telefone + '\'' +
-                ", ativo=" + ativo +
-                '}';
+    public void exibirResumo() {
+        System.out.println("==================DADOS DE CLIENTE==================");
+        System.out.println("CÓDIGO DO CLIENTE: " + this.codigo);
+        System.out.println("CLIENTE: " + this.nome);
+        System.out.println("EMAIL: " + this.email);
+        System.out.println("TELEFONE: " + this.telefone);
+        System.out.println("STATUS: " + this.ativo);
+        System.out.println("====================================================");
     }
 }

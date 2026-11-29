@@ -77,6 +77,15 @@ public abstract class Projeto {
         return false;
     }
 
+    public boolean atualizarDados(String novoNome, double novaArea) {
+        if (this.status == StatusProjeto.ORCAMENTO && novoNome != null && !novoNome.isBlank() && novaArea > 0) {
+            this.nome = novoNome;
+            this.area = novaArea;
+            return true;
+        }
+        return false;
+    }
+
     public void exibirEtapas() {
         System.out.println("========= ETAPAS DO PROJETO =========");
         int numero = 1;
