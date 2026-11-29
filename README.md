@@ -1,4 +1,4 @@
-# ArqFlow — Sistema de Gestão de Projetos Arquitetônicos
+# ArqFlow - Sistema de Gestão de Projetos Arquitetônicos
 
 **Projeto integrador da disciplina de Programação Orientada a Objetos (Java)**  
 **Equipe:** Evandro Nóbrega e Ana Catarina
