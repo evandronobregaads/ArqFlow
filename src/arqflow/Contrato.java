@@ -63,7 +63,7 @@ public class Contrato {
         }
         return parcelasPagas;
     }
-    // Revisa essas duas classes, pois os resultados podem sair por uma classe só!!
+    
     public double saldoPendente(){
         double parcelasEmAberto = 0;
         for (Parcela p: parcelas){
